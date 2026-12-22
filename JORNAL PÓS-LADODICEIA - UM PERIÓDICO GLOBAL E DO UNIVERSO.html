@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jornal Pós-Laodiceia — Periódico Global do Universo</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap');
+
+  :root {
+    --primary: #1a2a44;
+    --accent: #c9a227;
+    --bg: #f8f6f1;
+    --card: #ffffff;
+    --text: #222;
+    --muted: #555;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Source Sans 3', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--card);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  /* ===== CABEÇALHO ===== */
+  header {
+    background: linear-gradient(135deg, #1a2a44 0%, #0f1c2e 100%);
+    color: white;
+    padding: 40px 30px 30px;
+    text-align: center;
+    position: relative;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--accent);
+  }
+
+  .masthead {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    font-size: 1.15rem;
+    opacity: 0.9;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+
+  .edition {
+    margin-top: 18px;
+    font-size: 0.95rem;
+    opacity: 0.75;
+  }
+
+  /* ===== SEÇÃO DE IDENTIFICAÇÃO ===== */
+  .identificacao {
+    background: #f0ece3;
+    padding: 28px 30px;
+    border-bottom: 1px solid #e0d9cc;
+  }
+
+  .identificacao h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--primary);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .identificacao h2::before {
+    content: '';
+    width: 6px;
+    height: 22px;
+    background: var(--accent);
+    border-radius: 3px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .campo {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .campo label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .campo input {
+    padding: 11px 14px;
+    border: 1.5px solid #d0c8b8;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .campo input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.2);
+  }
+
+  /* ===== CONTEÚDO PRINCIPAL ===== */
+  .conteudo {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 0;
+  }
+
+  @media (max-width: 800px) {
+    .conteudo {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .coluna {
+    padding: 32px 30px;
+  }
+
+  .coluna.principal {
+    border-right: 1px solid #eee;
+  }
+
+  .secao {
+    margin-bottom: 36px;
+  }
+
+  .secao:last-child {
+    margin-bottom: 0;
+  }
+
+  .secao h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent);
+    display: inline-block;
+  }
+
+  .secao p {
+    margin-bottom: 12px;
+    color: #333;
+  }
+
+  .destaque {
+    background: #f9f5eb;
+    border-left: 4px solid var(--accent);
+    padding: 16px 18px;
+    margin: 18px 0;
+    font-style: italic;
+    color: #444;
+  }
+
+  /* Notícias laterais */
+  .noticia {
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed #ddd;
+  }
+
+  .noticia:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .noticia h4 {
+    font-size: 1.05rem;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+
+  .noticia .meta {
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 6px;
+  }
+
+  /* ===== RODAPÉ ===== */
+  footer {
+    background: var(--primary);
+    color: rgba(255,255,255,0.85);
+    text-align: center;
+    padding: 22px 20px;
+    font-size: 0.9rem;
+  }
+
+  footer strong {
+    color: var(--accent);
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- CABEÇALHO -->
+    <header>
+      <div class="masthead">JORNAL PÓS-LAODICEIA</div>
+      <div class="subtitle">Um Periódico Global do Universo</div>
+      <div class="edition">Edição Especial • Ano 1 • Nº 01</div>
+    </header>
+
+    <!-- IDENTIFICAÇÃO DO LEITOR -->
+    <section class="identificacao">
+      <h2>Identificação do Leitor</h2>
+      <div class="form-grid">
+        <div class="campo">
+          <label for="pais">Digite o nome do seu país</label>
+          <input type="text" id="pais" name="pais" placeholder="Ex: Brasil">
+        </div>
+        <div class="campo">
+          <label for="estado">Digite o nome do seu estado</label>
+          <input type="text" id="estado" name="estado" placeholder="Ex: São Paulo">
+        </div>
+        <div class="campo">
+          <label for="cidade">Digite o nome da sua cidade ou aldeia</label>
+          <input type="text" id="cidade" name="cidade" placeholder="Ex: Campinas ou Aldeia X">
+        </div>
+        <div class="campo">
+          <label for="bairro">Digite o nome do bairro</label>
+          <input type="text" id="bairro" name="bairro" placeholder="Ex: Centro">
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTEÚDO -->
+    <div class="conteudo">
+
+      <!-- COLUNA PRINCIPAL -->
+      <div class="coluna principal">
+        <article class="secao">
+          <h3>Editorial</h3>
+          <p>
+            Bem-vindo ao <strong>Jornal Pós-Laodiceia</strong>, um espaço dedicado à reflexão, 
+            à esperança e ao olhar atento sobre os acontecimentos que moldam nosso tempo 
+            e nosso planeta.
+          </p>
+          <div class="destaque">
+            “Em um mundo de ruídos e pressa, buscamos clareza, verdade e propósito.”
+          </div>
+          <p>
+            Este periódico nasce com a missão de reunir vozes, análises e notícias 
+            que apontem para um horizonte de responsabilidade e renovação.
+          </p>
+        </article>
+
+        <article class="secao">
+          <h3>Sobre a Igreja</h3>
+          <p>
+            [Inserir aqui a descrição da Igreja conforme sua convicção e doutrina.]
+          </p>
+          <p>
+            Espaço reservado para apresentar a identidade, os valores e a mensagem 
+            central que orientam este periódico.
+          </p>
+        </article>
+
+        <article class="secao">
+          <h3>Impactos sobre a Terra</h3>
+          <p>
+            [Inserir aqui reflexões e análises sobre os impactos ambientais, sociais, 
+            morais e espirituais observados em nosso tempo.]
+          </p>
+          <p>
+            Esta seção é destinada a observações fundamentadas e a um chamado 
+            à responsabilidade coletiva e individual.
+          </p>
+        </article>
+      </div>
+
+      <!-- COLUNA LATERAL - NOTÍCIAS -->
+      <div class="coluna">
+        <article class="secao">
+          <h3>Notícias do Mundo</h3>
+
+          <div class="noticia">
+            <h4>América do Sul</h4>
+            <div class="meta">Atualização regional</div>
+            <p>[Espaço para notícia real e verificada do continente]</p>
+          </div>
+
+          <div class="noticia">
+            <h4>África</h4>
+            <div class="meta">Atualização regional</div>
+            <p>[Espaço para notícia real e verificada do continente]</p>
+          </div>
+
+          <div class="noticia">
+            <h4>Ásia e Oriente Médio</h4>
+            <div class="meta">Atualização regional</div>
+            <p>[Espaço para notícia real e verificada da região]</p>
+          </div>
+
+          <div class="noticia">
+            <h4>Europa e América do Norte</h4>
+            <div class="meta">Atualização regional</div>
+            <p>[Espaço para notícia real e verificada da região]</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- RODAPÉ -->
+    <footer>
+      <p>
+        <strong>Jornal Pós-Laodiceia</strong> — Um Periódico Global do Universo<br>
+        Todo o conteúdo deve ser verificado e responsável. Use apenas informações verdadeiras.
+      </p>
+    </footer>
+
+  </div>
+</body>
+</html>
